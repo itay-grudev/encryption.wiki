@@ -1,9 +1,9 @@
 Content
 -------
-> [Basic Usage](Basic Usage)  
-> [Symmetric encryption](Symmetric encryption)  
-> [Asymmetric encryption](Asymmetric encryption)  
-> [Helper classes](Helper classes)
+> [Basic Usage](Basic-Usage)  
+> [Symmetric encryption](Symmetric-encryption)  
+> [Asymmetric encryption](Asymmetric-encryption)  
+> [Helper classes](Helper-classes)
 
 ***
 
