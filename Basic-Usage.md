@@ -1,0 +1,80 @@
+Symmetric encryption
+--------------------
+
+  Using a global instance of the Encryption class
+  -----------------------------------------------
+  A simple example of how the gem works:
+  ```ruby
+Encryption.key = "Secretly yours,\n very long encryption key"
+data = "this is to stay secret"
+encrypted_str = Encryption.encrypt(data)
+Encryption.decrypt(encrypted_str) == data # true
+  ```
+
+  Using own instance of the Encryption class
+  ------------------------------------------
+  Sometimes it is useful to use an own instance with custom settings, rather than the global Encryption instance. Here is how you can achieve it.
+  ```ruby
+encryptor = Encryption::Symmetric.new
+encryptor.key = "Secretly yours,\n very long encryption key"
+data = "this is to stay secret"
+encrypted_str = encryptor.encrypt(data)
+encryptor.decrypt(encrypted_str) == data # true
+  ```
+
+  Configuration
+  -------------
+  For symmetric encryption / decryption you need to set an encryption key. The rest of the settings are optional. Here is a list of all of them:  
+  `Encryption.key` - Your encryption key  
+  `Encryption.iv # Optional` - Encryption initialization vector. Defaults to the character `"\0"` _(Optional)_  
+  `Encryption.cipher # Optional` - Your encryption algorithm. Defaults to `aes-256-cbc` _(Optional)_  
+  Run `openssl list-cipher-commands` in the terminal to list all installed ciphers or call `OpenSSL::Cipher.ciphers` in _Ruby_, which will return an array, containing all available algorithms.
+
+  You can optionally configure both a global instance and a custom instance with a _block_:
+  ```ruby
+Encryption.config do |config|
+config.key = "don't look at me!"
+config.iv = "is there a better way to initialize OpenSSL?"
+config.cipher = "camellia-128-ecb" # if you feel adventurous
+end
+  ```
+
+Asymmetric encryption (public/private key encryption)
+-----------------------------------------------------
+The `encryption` gem also provides easier syntax for asymmetric encryption.
+
+  Generating keypair
+  ------------------
+  ```ruby
+keypair = Encryption::Keypair.new # Accepts two optional arguments size = 2048 and password = nil
+keypair.public_key # Instance of Encryption::PublicKey
+keypair.private_key # Instance of Encryption::PrivateKey
+# Or this for short
+public_key, private_key = Encryption::Keypair.generate(2048)
+
+# Then you can export each to string
+private_key.to_s
+
+# or to PEM format
+private_key.to_pem
+
+# and optionally encrypt is with a passphrase
+private_key.to_pem('passphrase')
+  ```
+
+  `Encryption::PublicKey` and `Encryption::PrivateKey`
+  ----------------------------------------------------
+  Both classes have the same methods
+
+  ```ruby
+# Import an existing key
+Encryption::PublicKey.new(filename[, password]) # From file
+Encryption::PublicKey.new(string[, password]) # From string
+
+# Encrypt / Decrypt data
+public_key = Encryption::PublicKey.new("existing key")
+public_key.encrypt("2001: A Space Odyssey")
+public_key.decrypt("H3LL0¡")
+
+# Note that you can use both public and private keys to encrypt and decrypt data
+  ```
