@@ -40,3 +40,4 @@ encr_message = public_key.encrypt(message)
 encr_message = 'v3rY unR3adBl3 S+r1nG'
 private_key = Encryption::PrivateKey.new(key_data)
 private_key.decrypt(encr_message) # "Tzqgldbs"
+```
