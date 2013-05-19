@@ -1,4 +1,5 @@
-Provides common methods for both `Encryption::PublicKey` and `Encryption::PrivateKey`
+Provides common methods for both [[Encryption::PublicKey]] and `
+[[Encryption::PrivateKey]]
 
 ## Methods
 > [::new](#new)  
