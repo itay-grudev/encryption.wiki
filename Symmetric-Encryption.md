@@ -1,4 +1,4 @@
-Symmetric encryption is done by the `Encryption::Symmetric` class which is also available as `Encryption::Encryptor` for backwards compatibility.
+Symmetric encryption is performed with the `Encryption::Symmetric` class.
 
 ## Methods
 > [::new](#new)  
