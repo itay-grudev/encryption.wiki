@@ -1,23 +1,15 @@
-String
-------
+# String
 
-### Methods
-> [#encrypt](#string-encrypt)  
-> [#decrypt](#string-decrypt)  
-> [#encrypt!](#string-encrypt!)  
-> [#decrypt!](#string-decrypt!)
+## Methods
+> [#encrypt](#encrypt--encrypted_string)  
+> [#decrypt](#decrypt--original_string)  
+> [#encrypt!](#encrypt--encrypted_string-1)  
+> [#decrypt!](#decrypt--original_string)
 
-###Encryption::String
-***
-<a name="wiki-string-encrypt"/>
-#### encrypt → encrypted_string
+## Encryption::String
 
-<a name="wiki-string-decrypt"/>
-#### decrypt → original_string
-
-<a name="wiki-string-encrypt!"/>
-#### encrypt! → encrypted_string
-
-<a name="wiki-string-decrypt!"/>
-#### encrypt! → original_string
+### encrypt → encrypted_string
+### decrypt → original_string
+### encrypt! → encrypted_string
+### decrypt! → original_string
 
