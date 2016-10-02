@@ -1,4 +1,4 @@
-Asymmetric encryption currently supports only the RSA algorithm, since it's primary use is encryption/decryption of messages, while the DSA algorithm and others are used for validating the source of the message or are not as efficient.
+Asymmetric encryption currently supports only the RSA algorithm.
 
 Here is a list of the classes used for asymmetric encryption:
 > [[Encryption::Keypair]] - Used to generate public/private key pairs  
@@ -26,18 +26,18 @@ public_key = Encryption::PublicKey.new(key_data, password) # Or with the optiona
 The same goes for [[Encryption::PrivateKey]], since as was said above, both classes are derived from [[Encryption::PKey]].
 
 ## Encrypting messages
-After we have an instance of either [[Encryption::PublicKey]] or [[Encryption::PrivateKey]], we can use their `encrypt` and `decrypt` methods, by passing a single parameter - a string with the data to be encrypted.
+After we have an instance of either [[Encryption::PublicKey]] or [[Encryption::PrivateKey]], we can use their `encrypt` or `decrypt` methods, by passing a single parameter - a string with the data to be encrypted.
 
 Here is an example:
 ```ruby
-message = 'Tzqgldbs'
-public_key = Encryption::PublicKey.new(key_data)
-encr_message = public_key.encrypt(message)
+message = 'secret message'
+public_key = Encryption::PublicKey.new( key_data )
+enc_message = public_key.encrypt( message )
 ```
 
 ## Decrypting messages
 ```ruby
-encr_message = 'v3rY unR3adBl3 S+r1nG'
-private_key = Encryption::PrivateKey.new(key_data)
-private_key.decrypt(encr_message) # "Tzqgldbs"
+enc_message = 'encrypted message'
+private_key = Encryption::PrivateKey.new( key_data )
+private_key.decrypt( enc_message )
 ```
