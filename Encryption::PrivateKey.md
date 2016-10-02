@@ -1,13 +1,10 @@
 Used to encrypt / decrypt with a private key.
 
 ## Methods
-> [#encrypt](#encrypt)  
-> [#decrypt](#decrypt)
+> [#encrypt](#encrypt-string---encrypted_string)  
+> [#decrypt](#decrypt-encrypted_string---decrypted_string)
 
-Encryption::PrivateKey < [[Encryption::PKey]]
---------------------------------------------
-<a name="wiki-encrypt"/>
-## encrypt(string) → encrypted_string
+## Encryption::PrivateKey < [[Encryption::PKey]]
 
-<a name="wiki-decrypt"/>
-## decrypt(encrypted_string) → decrypted_string
+### encrypt( string ) → encrypted_string
+### decrypt( encrypted_string ) → decrypted_string
