@@ -1,21 +1,14 @@
 This class provides a handy method for generating a private-public keypair.
 
 ## Methods
-> [::new](#new)  
-> [::generate](#generate)  
-> [#public_key](#public_key)  
-> [#private_key](#private_key)
+> [::new](#new--new_asymmetric_keypair)  
+> [::generate](#generate--public_key_instance-private_key_instance)  
+> [#public_key](#public_key--public_key_instance)  
+> [#private_key](#private_key--private_key_instance)
 
-Encryption::Keypair
--------------------
-<a name="wiki-new"/>
-## new → new_asymmetric_keypair
+## Encryption::Keypair
 
-<a name="wiki-generate"/>
-## generate → public_key_instance, private_key_instance
-
-<a name="wiki-public_key"/>
-## public_key → public_key_instance
-
-<a name="wiki-private_key"/>
-## private_key → private_key_instance
+### new → new_asymmetric_keypair
+### generate → public_key_instance, private_key_instance
+### public_key → public_key_instance
+### private_key → private_key_instance
